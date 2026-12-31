@@ -2,6 +2,8 @@
 
 A new lead from a company you already work with should go to the person who owns that account. This Salesforce project does that, and writes the reason on every lead, routed or not.
 
+![A gmail lead from a car dealer goes to the next Motor rep, with the reason and a call task](docs/lead-routing-demo.gif)
+
 This is my first Apex project. The starter code was written with Claude. It's built for a free Developer Edition org, and all data is made up.
 
 ## What happens to a new lead
