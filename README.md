@@ -1,6 +1,6 @@
 # Lead routing demo
 
-A new lead from a company you already work with should go to the person who owns that account. This Salesforce project does that, and writes the reason on every lead, routed or not.
+A new lead should reach the right rep. If the company is already an account, that is the account owner. If not, it is the next rep on the lead's sales team. This Salesforce project does both, and writes the reason on every lead, routed or not.
 
 ![A gmail lead from a car dealer goes to the next Motor rep, with the reason and a call task](docs/lead-routing-demo.gif)
 
