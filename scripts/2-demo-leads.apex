@@ -1,6 +1,7 @@
-// Creates made-up reps, accounts and leads, one lead per outcome.
+// Creates made-up reps, accounts and leads, one lead per outcome. All names, emails and sites are invented.
 // You own the accounts, so the matched lead and its call task land with you.
-// Needs the two demo users, Laura Vidal and Marc Puig.
+// Needs the two demo users (Title 'Demo sales rep'): Laura Vidal and Marc Puig.
+// Script 3 removes everything this creates, so keep its lists in step with this one.
 Database.DMLOptions options = new Database.DMLOptions();
 options.DuplicateRuleHeader.allowSave = true; // two of the accounts are duplicates on purpose
 options.OptAllOrNone = true;
@@ -10,27 +11,27 @@ for (User u : [SELECT Id, FirstName FROM User WHERE Title = 'Demo sales rep' AND
     users.put(u.FirstName, u.Id);
 }
 insert new List<Routing_Rep__c>{
-    new Routing_Rep__c(Name = 'Routing Demo: Laura (Motor)', User__c = users.get('Laura'), Team__c = 'Motor'),
-    new Routing_Rep__c(Name = 'Routing Demo: Marc (Motor)', User__c = users.get('Marc'), Team__c = 'Motor'),
-    new Routing_Rep__c(Name = 'Routing Demo: Marc (Consumer Goods)', User__c = users.get('Marc'), Team__c = 'Consumer Goods')
+    new Routing_Rep__c(Name = 'Laura (Motor)', User__c = users.get('Laura'), Team__c = 'Motor'),
+    new Routing_Rep__c(Name = 'Marc (Motor)', User__c = users.get('Marc'), Team__c = 'Motor'),
+    new Routing_Rep__c(Name = 'Marc (Consumer Goods)', User__c = users.get('Marc'), Team__c = 'Consumer Goods')
 };
 
 Database.insert(
     new List<Account>{
-        new Account(Name = 'Routing Demo Ferris', Website = 'https://www.ferris-demo.example.com'),
-        new Account(Name = 'Routing Demo Calder', Website = 'https://calder-demo.example.com'),
-        new Account(Name = 'Routing Demo Calder Iberia', Website = 'calder-demo.example.com/es')
+        new Account(Name = 'Autos Ferrer', Website = 'https://www.autosferrer.example.com'),
+        new Account(Name = 'Grupo Calder', Website = 'https://grupocalder.example.com'),
+        new Account(Name = 'Grupo Calder Iberia', Website = 'grupocalder.example.com/es')
     },
     options
 );
 Database.insert(
     new List<Lead>{
-        new Lead(LastName = 'Routing Demo 1', Company = 'Ferris', Email = 'ana@ferris-demo.example.com', Vertical__c = 'Motor'),
-        new Lead(LastName = 'Routing Demo 2', Company = 'Calder', Email = 'ben@calder-demo.example.com', Vertical__c = 'Motor'),
-        new Lead(LastName = 'Routing Demo 3', Company = 'Autos Unknown', Email = 'eva@unknown-demo.example.com', Vertical__c = 'Motor'),
-        new Lead(LastName = 'Routing Demo 4', Company = 'Free Mail Motors', Email = 'routing.demo4@gmail.com', Vertical__c = 'Motor'),
-        new Lead(LastName = 'Routing Demo 5', Company = 'Free Mail Shop', Email = 'routing.demo5@gmail.com', Vertical__c = 'Consumer Goods'),
-        new Lead(LastName = 'Routing Demo 6', Company = 'No Vertical Co', Email = 'routing.demo6@gmail.com')
+        new Lead(FirstName = 'Lucía', LastName = 'Ferrer', Company = 'Autos Ferrer', Email = 'lucia@autosferrer.example.com', Vertical__c = 'Motor'),
+        new Lead(FirstName = 'Pablo', LastName = 'Ruiz', Company = 'Grupo Calder', Email = 'pablo@grupocalder.example.com', Vertical__c = 'Motor'),
+        new Lead(FirstName = 'Eva', LastName = 'Soler', Company = 'Talleres Soler', Email = 'eva@tallerssoler.example.com', Vertical__c = 'Motor'),
+        new Lead(FirstName = 'Miguel', LastName = 'Torres', Company = 'Torres Motos', Email = 'torresmotos.demo@gmail.com', Vertical__c = 'Motor'),
+        new Lead(FirstName = 'Nuria', LastName = 'Campos', Company = 'Moda Campos', Email = 'modacampos.demo@gmail.com', Vertical__c = 'Consumer Goods'),
+        new Lead(FirstName = 'Sergio', LastName = 'Blanco', Company = 'Blanco Electrónica', Email = 'blancoelectronica.demo@gmail.com')
     },
     options
 );
