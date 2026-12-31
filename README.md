@@ -32,7 +32,8 @@ This is my first Apex project. The starter code was written with Claude. It's bu
 - `AccountTrigger` and `CompanyDomain`: turn a website or an email into a plain domain, so both sides compare like for like.
 - `RoundRobin` and the `Routing_Rep__c` object: who is next on each team. The lowest turn number goes next.
 - `Lead_Tell_Account_Owner`: the Flow. It gives the call task to the lead's new owner.
-- `LeadRouterTest` and `RoundRobinTest`: 19 tests, including 200-lead batches.
+- `Routing_Fields_Set_By_Router`: a validation rule. Only the router writes the three routing fields; to re-route, change the owner.
+- `LeadRouterTest` and `RoundRobinTest`: 22 tests, including 200-lead batches.
 - `Lead_Routing_Demo`: a permission set to see the router's fields, set a lead's Vertical and manage reps.
 
 ## Known limits

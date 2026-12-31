@@ -58,7 +58,9 @@ public without sharing class LeadRouter {
     /** The whole routing rule, with no query and no save, so a test can call it directly. */
     @TestVisible
     private static void decide(Lead l, String domain, List<Account> matches) {
+        // Start clean: an admin can type into these fields on the form, and only the router decides them.
         l.Matched_Account__c = null;
+        l.Round_Robin_Rep__c = null;
         if (domain == null) {
             l.Routing_Reason__c = 'Not routed: no company email domain.';
         } else if (matches == null) {

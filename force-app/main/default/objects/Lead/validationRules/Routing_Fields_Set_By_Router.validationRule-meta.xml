@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Routing_Fields_Set_By_Router</fullName>
+    <active>true</active>
+    <description>Matched Account, Round Robin Rep and Routing Reason record what the router decided. Nobody edits them afterwards, admins included. To re-route a lead, change its owner.</description>
+    <errorConditionFormula>AND(
+    NOT(ISNEW()),
+    OR(
+        ISCHANGED(Matched_Account__c),
+        ISCHANGED(Round_Robin_Rep__c),
+        ISCHANGED(Routing_Reason__c)
+    )
+)</errorConditionFormula>
+    <errorMessage>These fields are set by the lead router and can't be edited. To re-route the lead, change its owner.</errorMessage>
+</ValidationRule>

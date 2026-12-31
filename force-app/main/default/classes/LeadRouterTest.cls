@@ -93,6 +93,40 @@ private class LeadRouterTest {
         Assert.isTrue(l.Routing_Reason__c.contains('inactive'), l.Routing_Reason__c);
     }
 
+    // Admins can type into read-only fields on the form, so the router must overwrite whatever comes in.
+    @IsTest
+    static void valuesTypedIntoTheRoutingFieldsAreReplaced() {
+        Account a = newAccount('Northwind Test');
+        save(new List<Account>{ a });
+        Routing_Rep__c typedRep = new Routing_Rep__c(Name = 'Typed', Team__c = 'Motor', User__c = UserInfo.getUserId());
+        insert typedRep;
+
+        Lead l = newLead('ana@' + DOMAIN);
+        l.Routing_Reason__c = 'Typed by hand';
+        l.Round_Robin_Rep__c = typedRep.Id;
+        Test.startTest();
+        save(new List<Lead>{ l });
+        Test.stopTest();
+
+        Lead saved = [SELECT Matched_Account__c, Round_Robin_Rep__c, Routing_Reason__c FROM Lead WHERE Id = :l.Id];
+        Assert.areEqual(a.Id, saved.Matched_Account__c, saved.Routing_Reason__c);
+        Assert.isNull(saved.Round_Robin_Rep__c, 'An account match uses no round robin turn');
+        Assert.isTrue(saved.Routing_Reason__c.startsWith('Routed'), saved.Routing_Reason__c);
+    }
+
+    @IsTest
+    static void theRoutingFieldsCannotBeEditedAfterwards() {
+        Lead saved = saveLead('ana@unknown-test.example.com');
+        saved.Routing_Reason__c = 'Changed by hand';
+
+        Test.startTest();
+        Database.SaveResult result = Database.update(saved, false);
+        Test.stopTest();
+
+        Assert.isFalse(result.isSuccess(), 'Only the router writes these fields');
+        Assert.isTrue(result.getErrors()[0].getMessage().contains('router'), result.getErrors()[0].getMessage());
+    }
+
     // Salesforce allows 100 queries per transaction. One query per lead would fail this test.
     @IsTest
     static void twoHundredLeadsAreRoutedAtOnce() {
