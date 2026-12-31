@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Round_Robin_Rep__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The round robin slot that took this lead. Filled by RoundRobin.</description>
+    <label>Round Robin Rep</label>
+    <referenceTo>Routing_Rep__c</referenceTo>
+    <relationshipLabel>Round Robin Leads</relationshipLabel>
+    <relationshipName>Round_Robin_Leads</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

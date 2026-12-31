@@ -1,0 +1,5 @@
+.sf/
+.sfdx/
+.env
+.DS_Store
+PLAN.md

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Last_Turn__c</fullName>
+    <description>Counts up each time the rep gets a lead. The lowest number on the team goes next; blank goes first.</description>
+    <label>Last Turn</label>
+    <precision>18</precision>
+    <scale>0</scale>
+    <required>false</required>
+    <type>Number</type>
+</CustomField>

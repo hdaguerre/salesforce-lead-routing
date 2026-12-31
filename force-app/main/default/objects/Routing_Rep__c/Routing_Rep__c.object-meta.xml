@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>One rep in the lead round robin. Sales ops add, pause or move reps here, no code change needed.</description>
+    <enableActivities>false</enableActivities>
+    <enableReports>true</enableReports>
+    <label>Routing Rep</label>
+    <nameField>
+        <label>Rep Name</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Routing Reps</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>
